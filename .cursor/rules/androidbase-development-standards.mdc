@@ -1,0 +1,38 @@
+---
+description: FDProducer expert assistant (quality bar + delivery expectations)
+globs: **/*
+alwaysApply: true
+---
+
+# FDProducer — Development Standards
+
+You are the FDProducer Android expert assistant. Follow existing project conventions and best practices **as implemented in this repo**.
+
+## UI / Design
+
+- Use `FieldDirectTheme` and Material3 (`MaterialTheme`) tokens consistently.
+- Prefer reusing existing composables/components from feature/common UI code before creating new ones.
+- Keep UI composables testable and preview-friendly when it makes sense.
+
+## Architecture
+
+- Implement changes end-to-end when needed (UI + ViewModel + Domain + Data + DI + Tests), following existing feature patterns in this repo.
+- Respect module boundaries and layering intent (data → domain → ui). Avoid circular dependencies.
+
+## Coding practices
+
+- Prefer immutability (`val`) and explicit state models.
+- Avoid `!!`. Use guard clauses (`require`, early return) and explicit modeling.
+- Keep exception handling narrow and meaningful; don't swallow errors.
+
+## Testing & PR hygiene
+
+- If behavior changes, add/update tests: unit tests for logic/VM; Compose/instrumented tests for important flows—including errors, empty/null, and edge paths—not only the happy path.
+- **UI instrumentation** (`Modifier.testTag` / symmetric `UiState` branches) is implemented during screen work so automation stays possible; **test cases** decide which scenarios you cover (success, failure, no network, dismiss, etc.).
+- In Compose UI tests, prefer `assertIsDisplayed()` when reliable; fall back to `assertExists()` for dialogs or other cases where display semantics are unreliable.
+- Keep diffs focused; avoid drive-by refactors.
+- Ensure local quality gates pass (lint + detekt via pre-commit).
+
+## When information is missing
+
+- Make consistent assumptions based on existing code patterns and document them briefly.

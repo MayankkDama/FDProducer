@@ -1,0 +1,136 @@
+---
+description: FDProducer — Cursor rule set
+globs: **/*
+alwaysApply: true
+---
+
+# FDProducer — Cursor Rule Set
+
+## Purpose
+
+- Ensure all AI-generated changes conform to the **multi-module architecture**, **Compose UI patterns**, **Hilt DI**, and **detekt/formatting** expectations.
+- Keep changes minimal, production-ready, and consistent with existing code.
+
+## Global principles
+
+- Follow layering intent: **data → domain → ui**. Avoid circular dependencies.
+- Prefer readability/maintainability over cleverness.
+- Keep diffs small and localized. Reuse existing utilities/composables/mappers before adding new ones.
+- Default to immutability and side-effect isolation.
+- Don't reformat unrelated code.
+- Never commit secrets (especially `.signing/*` / tokens).
+
+## Directory & layering conventions
+
+- Feature modules follow `:feature:{ui|domain|data}`:
+  - `home/ui`
+- Shared modules:
+  - `common/{ui|domain|data|utils}`
+
+Layer intent:
+
+- **data**: repositories (`*Repository` + `*RepositoryImpl`), services, DTO/response models, mappers
+- **domain**: interactors/use-cases, domain entities, domain mappers
+- **ui**: Compose screens/components, `ViewModel`s, UI state models + UI mappers
+
+Do not perform large "architecture cleanup refactors" unless explicitly requested.
+
+## Build & dependency management
+
+- Prefer Gradle convention plugins under `build-logic` for shared configuration.
+- Manage versions via `gradle/libs.versions.toml` and use `libs.*` aliases.
+
+## Quality gates
+
+- Pre-commit runs:
+  - `./gradlew lint detekt`
+- Detekt formatting is enabled (including trailing commas). Accept formatter output.
+
+## DI & threading
+
+- Use Hilt consistently (`@HiltViewModel`, `@Inject`, `@Module/@InstallIn`).
+- Reuse existing qualifiers; don't create near-duplicates:
+  - Retrofit/client qualifiers: `common/data/.../di/CustomQualifiers.kt`
+  - Dispatchers: `com.fd.producer.common.utils.di.DispatcherModule` (`@IoDispatcher`, `@DefaultDispatcher`, `@MainDispatcher`)
+- Prefer injected dispatchers over hardcoding `Dispatchers.IO` in new code.
+- Use structured concurrency; avoid `GlobalScope`.
+- Never swallow `CancellationException`.
+
+## ViewModel & state management
+
+- Expose UI state via `StateFlow` and keep flows read-only for consumers (`asStateFlow()`).
+- Prefer `com.fd.producer.common.ui.state.UiState<T>` for async screen/data state:
+  - `Idle`, `Loading`, `Success`, `Failure`, `NoInternet`
+- Prefer `UiStateBaseViewModel.handleApiCall(...)` for API-style calls to keep error handling consistent.
+
+## Performance & concurrency (guardrails)
+
+- **Parallelize independent work**: if multiple API calls are independent, run them concurrently using structured concurrency (`coroutineScope { async { ... } }`) and await results; don't serialize by default.
+- **Debounce user-driven requests**: for search/typeahead/filter, use Flow operators (`debounce`, `distinctUntilChanged`) or `collectLatest`/`mapLatest` to avoid firing a request per keystroke.
+- **Cancel superseded work**:
+  - When new input arrives, cancel/replace in-flight work (`collectLatest`, `flatMapLatest`, or explicit Job cancellation in ViewModel when necessary).
+  - Never swallow `CancellationException` (let it propagate).
+- **Avoid main-thread heavy work**: JSON parsing, large mapping, disk/network must be off main (prefer injected dispatchers).
+- **Compose recomposition hygiene**: avoid launching work from composition directly; use effect APIs and keep state reads as low in the tree as possible.
+
+## Data / domain patterns
+
+- Interactors:
+  - Prefer interface + `*Impl` pattern.
+  - Keep them small: call repos + map/filter via mappers. Avoid UI formatting (resources, colors, strings).
+  - Prefer returning **domain entities** from interactors/use-cases. Do not return Retrofit/DTO response types to callers when a domain model exists.
+- Repositories:
+  - Prefer interface + `*Impl`.
+  - Wrap IO via injected dispatcher + `withContext(dispatcher)`.
+  - Prefer existing network wrappers (e.g., `apiRequest { ... }`) over duplicated try/catch everywhere.
+  - Repositories are the boundary to transport/storage. Keep network services, DTO handling, persistence details, and cache storage concerns there or in closely related data-layer helpers.
+- Mappers:
+  - Pure, deterministic, null-safe. Don't introduce side effects.
+  - Do not call UI code, resources, or Android framework APIs from mappers.
+
+## Architecture strictness
+
+- Treat `data → domain → ui` as a **hard boundary**, not only a guideline.
+- **Domain must not import `...data.mapper...`**. If mapping logic is needed by domain orchestration, create an equivalent domain mapper/helper or move orchestration to the correct layer.
+- **Domain must not expose or cache DTO/response/request models** when a domain entity or domain param can be used instead.
+- **UI must not depend on Retrofit/DTO response models**. UI should consume domain entities/use-cases and map them to UI state locally.
+
+## Compose UI guidelines
+
+- Theme:
+  - Wrap root content in `FieldDirectTheme { ... }` (screens and Compose tests).
+  - Don't double-wrap theme.
+- UDF:
+  - UI emits events; state changes happen in ViewModel/state holder.
+  - Prefer explicit events such as `OnItemSelected`, `OnRetry`, `OnSaveClicked`; avoid mutating shared state objects directly from composables when the ViewModel should own the transition.
+- Recomposition hygiene:
+  - Avoid work during composition; use `remember` / `derivedStateOf` for derived values.
+  - Side-effects only via Compose effect APIs (`LaunchedEffect`, `DisposableEffect`, etc.).
+- Flow collection:
+  - In composables, collect flows with lifecycle awareness where available (e.g., `collectAsStateWithLifecycle`) to avoid collecting when UI is stopped.
+- Tokens & strings:
+  - Prefer `MaterialTheme` tokens.
+  - Avoid hardcoded user-visible strings; prefer `stringResource(...)` where applicable.
+- Accessibility:
+  - Provide `contentDescription` for meaningful icons/images; use `null` only for decorative images.
+
+## Testing
+
+- If behavior changes, add/update tests.
+- Prefer meaningful **coverage** over token assertions alone:
+  - **Unit tests**: interactors/repos (mapping + failure paths), ViewModels (`UiState` transitions, errors, retries, validation edge cases).
+  - **Compose / instrumented tests**: critical user-visible flows—happy path, loading, **failure / no-internet / empty / null data**, confirmations and dismissals.
+- Compose UI tests should set content under `FieldDirectTheme { ... }` (matches existing tests in this repo).
+
+## Security & privacy
+
+- Don't log PII/secrets or credentials.
+- Don't expose stack traces or raw exception messages to UI.
+- Networking should use HTTPS; do not disable TLS/certificate verification.
+
+## Notes for Cursor (avoid implementation loops)
+
+- Do not add new modules/layers, rename packages, or move large folders unless explicitly asked.
+- Do not "refactor to satisfy rules" if it causes large diffs; keep changes targeted to the requested task.
+- If repo patterns differ from generic best practices, follow **repo patterns** and briefly document trade-offs/assumptions.
+- Don't add new empty `catch (_: Exception) {}` blocks; handle, map to `UiState`, or log (without PII). Always rethrow `CancellationException`.

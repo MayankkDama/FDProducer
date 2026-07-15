@@ -1,0 +1,36 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+/.idea/gradle.xml
+/.idea/kotlinc.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/app/release/*
+/app/sentry.properties
+
+# Secret files
+/.signing/fa_debug_keystore.jks
+/.signing/debug.properties
+/.signing/fa_release_keystore.jks
+/.signing/release.properties
+
+# Docs
+/docs/*
+
+# Scripts
+/scripts/*
+
+# Snyk Security Extension - AI Rules (auto-generated)
+.cursor/rules/snyk_rules.mdc
+/snyk

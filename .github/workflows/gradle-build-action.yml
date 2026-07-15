@@ -1,0 +1,70 @@
+name: Build Gradle project
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+      - 'feature/*'
+      - 'bugfix/*'
+      - 'release/*'
+
+env:
+  GRADLE_OPTS: "-XX:MaxMetaspaceSize=512m -Dorg.gradle.daemon=false -Dfile.encoding=UTF-8"
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        java-version: [17]
+
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v6
+
+      - name: Set Up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java-version }}
+          cache: gradle
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Run Unit Tests
+        run: ./gradlew test --continue --stacktrace
+
+      - name: Generate Coverage Report
+        continue-on-error: true
+        run: ./gradlew jacocoCoveragePercentage -x connectedDebugAndroidTest --stacktrace
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          retention-days: 30
+          path: |
+            **/build/test-results/test*/*.xml
+            **/build/reports/tests/test*/
+
+      - name: Upload JaCoCo Coverage Reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: jacoco-coverage-reports
+          retention-days: 30
+          if-no-files-found: ignore
+          path: |
+            build/coverage-report/**
+
+      - name: Run Lint
+        if: always()
+        run: ./gradlew lint --continue
+
+      - name: Run Detekt
+        if: always()
+        run: ./gradlew detekt --continue

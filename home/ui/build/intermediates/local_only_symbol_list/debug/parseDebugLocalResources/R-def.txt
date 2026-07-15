@@ -1,0 +1,4 @@
+R_DEF: Internal format may change without notice
+local
+string welcome_subtitle
+string welcome_title

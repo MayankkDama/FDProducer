@@ -1,0 +1,3 @@
+com.fd.producer.home.ui
+string welcome_subtitle
+string welcome_title

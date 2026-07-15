@@ -1,0 +1,90 @@
+# Compose can have it's own rules https://detekt.dev/docs/introduction/compose/
+# Compose guidelines:
+# https://github.com/androidx/androidx/blob/androidx-main/compose/docs/compose-api-guidelines.md
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: [ 'Composable' ]
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Z0-9_]*'  # Allow underscores for UPPER_SNAKE_CASE constants
+
+complexity:
+  LongParameterList:
+    functionThreshold: 8
+    constructorThreshold: 8
+    ignoreDefaultParameters: true
+    ignoreAnnotated: [ 'Composable', 'HiltViewModel' ]  # Compose functions and ViewModels need more parameters
+  
+  TooManyFunctions:
+    thresholdInFiles: 25
+    thresholdInClasses: 20
+    thresholdInObjects: 20
+    thresholdInInterfaces: 20
+    thresholdInEnums: 15
+    ignoreAnnotated: [ 'HiltViewModel', 'Module', 'Composable', 'Preview' ] # ViewModels, DI, Compose, previews
+  
+  LongMethod:
+    threshold: 80
+    ignoreAnnotated: [ 'Composable' ]  # Compose functions can be longer
+  
+  CyclomaticComplexMethod:
+    threshold: 15
+  
+  NestedBlockDepth:
+    threshold: 4
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+  UnusedPrivateMember:
+    ignoreAnnotated: [ 'Preview' ]
+  MaxLineLength:
+    active: false
+
+formatting:
+  Indentation:
+    active: true
+    autoCorrect: true
+    indentSize: 4
+  MaximumLineLength:
+    active: true
+    autoCorrect: true
+    maxLineLength: 120
+    ignoreBackTickedIdentifier: false
+  TrailingCommaOnCallSite:
+    active: true
+    autoCorrect: true
+    useTrailingCommaOnCallSite: true
+  TrailingCommaOnDeclarationSite:
+    active: true
+    autoCorrect: true
+    useTrailingCommaOnDeclarationSite: true
+
+# KDoc and documentation rules (comments rule set)
+comments:
+  KDocReferencesNonPublicProperty:
+    active: true
+  DeprecatedBlockTag:
+    active: true
+  EndOfSentenceFormat:
+    active: true
+  OutdatedDocumentation:
+    active: true
+  UndocumentedPublicClass:
+    active: true
+    includes:
+      - '**/common/domain/**'
+      - '**/common/data/utils/**'
+    excludes:
+      - '**/test/**'
+      - '**/androidTest/**'
+  UndocumentedPublicFunction:
+    active: true
+    includes:
+      - '**/common/domain/**'
+      - '**/common/data/utils/**'
+    excludes:
+      - '**/test/**'
+      - '**/androidTest/**'
+  CommentOverPrivateFunction:
+    active: false

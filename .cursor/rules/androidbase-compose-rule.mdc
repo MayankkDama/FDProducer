@@ -1,0 +1,40 @@
+---
+description: Cursor enforcement rules (mechanical fixes)
+globs: **/*.kt
+alwaysApply: true
+---
+
+# Cursor Rule — Ensure Compose Theme Wrapping
+
+## Rule
+
+- Whenever `setContent { ... }` is used in an Activity/Fragment or Compose tests, all Compose UI inside must be wrapped in:
+
+```kotlin
+FieldDirectTheme {
+    // UI content here
+}
+```
+
+- Preserve existing UI code and indentation.
+- Do not add extra layers or double-wrap themes.
+
+## Example
+
+Before:
+
+```kotlin
+setContent {
+    FieldDirectApp()
+}
+```
+
+After:
+
+```kotlin
+setContent {
+    FieldDirectTheme {
+        FieldDirectApp()
+    }
+}
+```

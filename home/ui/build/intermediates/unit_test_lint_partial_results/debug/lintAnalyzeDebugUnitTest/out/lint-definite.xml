@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 9.2.0" type="incidents">
+
+    <incident
+        id="Aligned16KB"
+        severity="warning"
+        message="The native library `arm64-v8a/libmockkjvmtiagent.so` (from `io.mockk:mockk-agent-android:1.13.7`) is not 16 KB aligned">
+        <location
+            file="$GRADLE_USER_HOME/caches/9.6.1/transforms/6dd3b7a8fdd6ad0f8ffdc498f313cf8f/transformed/mockk-agent-android-1.13.7/jni/arm64-v8a/libmockkjvmtiagent.so"/>
+    </incident>
+
+</incidents>

@@ -1,0 +1,33 @@
+---
+description: Project rules quick reference (structure, build, safety)
+globs: **/*
+alwaysApply: true
+---
+
+# Project Rules (Quick Reference)
+
+## Structure
+
+- Keep changes within the right module (`home/*`, `common/*`, etc.).
+- Follow layering intent: data → domain → ui. Avoid circular dependencies.
+- Don't introduce new modules/layers unless explicitly requested.
+
+## Build & dependencies
+
+- Shared Gradle config belongs in `build-logic`.
+- Add/update dependency versions in `gradle/libs.versions.toml` and use `libs.*` aliases.
+
+## Quality gates
+
+- Pre-commit runs `./gradlew lint detekt`.
+- Detekt formatting is enabled; accept formatter output (including trailing commas).
+
+## Security
+
+- Never commit secrets (especially `.signing/*` / tokens).
+- Don't log PII/secrets.
+
+## Cursor notes (avoid infinite loops)
+
+- Don't do large refactors "to improve architecture" unless asked.
+- Keep diffs targeted to the request; don't reformat unrelated code.
