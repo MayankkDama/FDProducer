@@ -1,15 +1,17 @@
 package com.fd.producer.common.ui.components
 
 import android.content.res.Configuration
-import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,45 +35,55 @@ fun AppLoader(
     content: Int = R.string.please_wait,
 ) {
     BasicAlertDialog(
+        onDismissRequest = {},
+        modifier = modifier.padding(all = dimensionResource(id = R.dimen.dimen_20_dp)),
         properties = DialogProperties(
             dismissOnBackPress = false,
             dismissOnClickOutside = false,
         ),
-        content = {
-            Row(
+    ) {
+        Surface(
+            shape = RoundedCornerShape(dimensionResource(id = R.dimen.dimen_24_dp)),
+            color = MaterialTheme.colorScheme.background,
+            border = BorderStroke(
+                width = dimensionResource(id = R.dimen.dimen_1_dp),
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.18f),
+            ),
+            tonalElevation = dimensionResource(id = R.dimen.dimen_2_dp),
+            shadowElevation = dimensionResource(id = R.dimen.dimen_10_dp),
+        ) {
+            Column(
                 modifier = Modifier
-                    .background(color = MaterialTheme.colorScheme.primaryContainer)
+                    .padding(
+                        horizontal = dimensionResource(id = R.dimen.dimen_32_dp),
+                        vertical = dimensionResource(id = R.dimen.dimen_24_dp),
+                    )
                     .testTag(CommonUiScreenIds.LOADER_DIALOG_ID),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically,
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
             ) {
-                Text(
-                    modifier = Modifier
-                        .padding(
-                            vertical = dimensionResource(id = R.dimen.dimen_30_dp),
-                            horizontal = dimensionResource(id = R.dimen.dimen_10_dp),
-                        )
-                        .testTag(CommonUiScreenIds.LOADER_TEXT_ID),
-                    text = stringResource(content),
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-                Spacer(
-                    modifier = Modifier.width(dimensionResource(id = R.dimen.dimen_20_dp)),
-                )
                 CircularProgressIndicator(
                     modifier = Modifier
-                        .padding(
-                            vertical = dimensionResource(id = R.dimen.dimen_30_dp),
-                            horizontal = dimensionResource(id = R.dimen.dimen_10_dp),
-                        )
+                        .size(dimensionResource(id = R.dimen.dimen_40_dp))
                         .testTag(CommonUiScreenIds.LOADER_PROGRESS_INDICATOR_ID),
-                    color = MaterialTheme.colorScheme.secondary,
+                    color = MaterialTheme.colorScheme.primary,
+                    strokeWidth = dimensionResource(id = R.dimen.dimen_2_dp),
+                )
+
+                Spacer(
+                    modifier = Modifier.size(dimensionResource(id = R.dimen.dimen_16_dp)),
+                )
+
+                Text(
+                    modifier = Modifier
+                        .testTag(CommonUiScreenIds.LOADER_TEXT_ID),
+                    text = stringResource(content),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.titleMedium,
                 )
             }
-        },
-        onDismissRequest = {},
-        modifier = modifier.padding(all = dimensionResource(id = R.dimen.dimen_20_dp)),
-    )
+        }
+    }
 }
 
 @Preview(name = "Light Mode", uiMode = Configuration.UI_MODE_NIGHT_NO)

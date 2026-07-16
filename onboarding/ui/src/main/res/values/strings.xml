@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_title">FieldDirect</string>
+    <string name="onboarding_subtitle">Keep your crews, pickups, and field work moving.</string>
+    <string name="onboarding_continue">Getting things ready...</string>
+    <string name="login_heading">Welcome</string>
+    <string name="login_supporting_text">To login, enter your cell phone number and tap \'Next\'. You will receive a text with a 4-digit code to enter on the next screen.</string>
+    <string name="login_phone_title">Enter your phone number</string>
+    <string name="login_phone_hint">We\'ll send you a verification code</string>
+    <string name="login_phone_label">Phone number</string>
+    <string name="login_phone_placeholder">Enter Mobile Number</string>
+    <string name="login_next">Next</string>
+    <string name="login_otp_title">Verification</string>
+    <string name="login_otp_supporting_text">Enter the 4-digit code sent to +91 %1$s.</string>
+    <string name="login_verify">Verify</string>
+    <string name="login_resend">Resend Code</string>
+    <string name="login_resend_timer">Resend in %1$ds</string>
+    <string name="login_back">Back</string>
+    <string name="login_otp_hint">Enter the verification code from your text message to continue.</string>
+    <string name="login_otp_entry_title">Enter verification code</string>
+    <string name="login_phone_not_found_error">No farmer exists in the system with that mobile number.</string>
+    <string name="login_unable_to_send_code">Unable to send the verification code.</string>
+    <string name="login_unable_to_verify_code">Unable to verify the code right now.</string>
+</resources>

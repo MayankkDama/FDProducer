@@ -32,3 +32,6 @@ include(":common:utils")
 include(":common:domain")
 
 include(":home:ui")
+include(":onboarding:ui")
+include(":onboarding:domain")
+include(":onboarding:data")

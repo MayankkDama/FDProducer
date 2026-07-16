@@ -11,79 +11,132 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 
+/**
+ * Light color scheme for Field Direct Producer.
+ */
 private val LightColorScheme = lightColorScheme(
-    primary = md_theme_light_primary,
-    onPrimary = md_theme_light_onPrimary,
-    primaryContainer = md_theme_light_primaryContainer,
-    onPrimaryContainer = md_theme_light_onPrimaryContainer,
-    secondary = md_theme_light_secondary,
-    onSecondary = md_theme_light_onSecondary,
-    secondaryContainer = md_theme_light_secondaryContainer,
-    onSecondaryContainer = md_theme_light_onSecondaryContainer,
-    tertiary = md_theme_light_tertiary,
-    onTertiary = md_theme_light_onTertiary,
-    tertiaryContainer = md_theme_light_tertiaryContainer,
-    onTertiaryContainer = md_theme_light_onTertiaryContainer,
-    error = md_theme_light_error,
-    errorContainer = md_theme_light_errorContainer,
-    onError = md_theme_light_onError,
-    onErrorContainer = md_theme_light_onErrorContainer,
-    background = md_theme_light_background,
-    onBackground = md_theme_light_onBackground,
-    surface = md_theme_light_surface,
-    onSurface = md_theme_light_onSurface,
-    surfaceVariant = md_theme_light_surfaceVariant,
-    onSurfaceVariant = md_theme_light_onSurfaceVariant,
-    outline = md_theme_light_outline,
-    inverseOnSurface = md_theme_light_inverseOnSurface,
-    inverseSurface = md_theme_light_inverseSurface,
-    inversePrimary = md_theme_light_inversePrimary,
-    surfaceTint = md_theme_light_surfaceTint,
-    outlineVariant = md_theme_light_outlineVariant,
-    scrim = md_theme_light_scrim,
+    primary = FieldDirectColors.Primary,
+    onPrimary = FieldDirectColors.OnPrimary,
+    primaryContainer = FieldDirectColors.PrimaryLight,
+    onPrimaryContainer = FieldDirectColors.OnPrimary,
+
+    secondary = FieldDirectColors.Secondary,
+    onSecondary = FieldDirectColors.OnSecondary,
+    secondaryContainer = FieldDirectColors.SecondaryLight,
+    onSecondaryContainer = FieldDirectColors.OnSecondary,
+
+    tertiary = FieldDirectColors.Tertiary,
+    onTertiary = FieldDirectColors.OnTertiary,
+    tertiaryContainer = FieldDirectColors.TertiaryDark,
+    onTertiaryContainer = FieldDirectColors.OnTertiary,
+
+    error = FieldDirectColors.Error,
+    onError = FieldDirectColors.OnError,
+    errorContainer = FieldDirectColors.ErrorDark,
+    onErrorContainer = FieldDirectColors.OnError,
+
+    background = FieldDirectColors.Background,
+    onBackground = FieldDirectColors.OnBackground,
+    surface = FieldDirectColors.Surface,
+    onSurface = FieldDirectColors.OnSurface,
+    surfaceVariant = FieldDirectColors.SurfaceVariant,
+    onSurfaceVariant = FieldDirectColors.OnSurfaceVariant,
+
+    outline = FieldDirectColors.Outline,
+    outlineVariant = FieldDirectColors.OutlineVariant,
+
+    scrim = FieldDirectColors.ScrimDark,
+    inverseSurface = FieldDirectColors.Primary,
+    inverseOnSurface = FieldDirectColors.OnPrimary,
+    inversePrimary = FieldDirectColors.SecondaryLight,
+    surfaceTint = FieldDirectColors.Primary,
 )
 
+/**
+ * Dark color scheme (optional - app doesn't currently have dark mode).
+ * Keeping the same primary brand colors for consistency
+ */
 private val DarkColorScheme = darkColorScheme(
-    primary = md_theme_dark_primary,
-    onPrimary = md_theme_dark_onPrimary,
-    primaryContainer = md_theme_dark_primaryContainer,
-    onPrimaryContainer = md_theme_dark_onPrimaryContainer,
-    secondary = md_theme_dark_secondary,
-    onSecondary = md_theme_dark_onSecondary,
-    secondaryContainer = md_theme_dark_secondaryContainer,
-    onSecondaryContainer = md_theme_dark_onSecondaryContainer,
-    tertiary = md_theme_dark_tertiary,
-    onTertiary = md_theme_dark_onTertiary,
-    tertiaryContainer = md_theme_dark_tertiaryContainer,
-    onTertiaryContainer = md_theme_dark_onTertiaryContainer,
-    error = md_theme_dark_error,
-    errorContainer = md_theme_dark_errorContainer,
-    onError = md_theme_dark_onError,
-    onErrorContainer = md_theme_dark_onErrorContainer,
-    background = md_theme_dark_background,
-    onBackground = md_theme_dark_onBackground,
-    surface = md_theme_dark_surface,
-    onSurface = md_theme_dark_onSurface,
-    surfaceVariant = md_theme_dark_surfaceVariant,
-    onSurfaceVariant = md_theme_dark_onSurfaceVariant,
-    outline = md_theme_dark_outline,
-    inverseOnSurface = md_theme_dark_inverseOnSurface,
-    inverseSurface = md_theme_dark_inverseSurface,
-    inversePrimary = md_theme_dark_inversePrimary,
-    surfaceTint = md_theme_dark_surfaceTint,
-    outlineVariant = md_theme_dark_outlineVariant,
-    scrim = md_theme_dark_scrim,
+    primary = FieldDirectColors.Primary,
+    onPrimary = FieldDirectColors.OnPrimary,
+    primaryContainer = FieldDirectColors.PrimaryDark,
+    onPrimaryContainer = FieldDirectColors.OnPrimary,
+
+    secondary = FieldDirectColors.Secondary,
+    onSecondary = FieldDirectColors.OnSecondary,
+    secondaryContainer = FieldDirectColors.SecondaryDark,
+    onSecondaryContainer = FieldDirectColors.OnSecondary,
+
+    tertiary = FieldDirectColors.Tertiary,
+    onTertiary = FieldDirectColors.OnTertiary,
+    tertiaryContainer = FieldDirectColors.TertiaryDark,
+    onTertiaryContainer = FieldDirectColors.OnTertiary,
+
+    error = FieldDirectColors.Error,
+    onError = FieldDirectColors.OnError,
+    errorContainer = FieldDirectColors.ErrorDark,
+    onErrorContainer = FieldDirectColors.OnError,
+
+    background = FieldDirectColors.PrimaryDark,
+    onBackground = FieldDirectColors.OnPrimary,
+    surface = FieldDirectColors.Primary,
+    onSurface = FieldDirectColors.OnPrimary,
+    surfaceVariant = FieldDirectColors.SurfaceVariant,
+    onSurfaceVariant = FieldDirectColors.OnSurfaceVariant,
+
+    outline = FieldDirectColors.Outline,
+    outlineVariant = FieldDirectColors.OutlineVariant,
+    scrim = FieldDirectColors.ScrimDark,
+    inverseSurface = FieldDirectColors.Background,
+    inverseOnSurface = FieldDirectColors.OnBackground,
+    inversePrimary = FieldDirectColors.SecondaryLight,
+    surfaceTint = FieldDirectColors.Primary,
 )
 
+/**
+ * Extended colors not covered by Material3.
+ */
+data class ExtendedColors(
+    val disabled: Color,
+    val disabledText: Color,
+    val loaderBackground: Color,
+    val divider: Color,
+    val statusSuccess: Color,
+    val statusError: Color,
+    val statusWarning: Color,
+    val statusInfo: Color,
+    val statusOnline: Color,
+    val scrimLight: Color,
+)
+
+val LocalExtendedColors = staticCompositionLocalOf {
+    ExtendedColors(
+        disabled = FieldDirectColors.Disabled,
+        disabledText = FieldDirectColors.DisabledText,
+        loaderBackground = FieldDirectColors.LoaderBackground,
+        divider = FieldDirectColors.Divider,
+        statusSuccess = FieldDirectColors.StatusSuccess,
+        statusError = FieldDirectColors.StatusError,
+        statusWarning = FieldDirectColors.StatusWarning,
+        statusInfo = FieldDirectColors.StatusInfo,
+        statusOnline = FieldDirectColors.StatusOnline,
+        scrimLight = FieldDirectColors.Scrim,
+    )
+}
+
+/**
+ * Main theme composable for Field Direct Producer.
+ */
 @Composable
 fun FieldDirectTheme(
     darkTheme: Boolean = false,
-    // Dynamic color is available on Android 12+
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
@@ -97,13 +150,38 @@ fun FieldDirectTheme(
         else -> LightColorScheme
     }
 
-    ChangeSystemBarsTheme(lightTheme = !darkTheme)
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content,
-        shapes = shapes,
+    val extendedColors = ExtendedColors(
+        disabled = FieldDirectColors.Disabled,
+        disabledText = FieldDirectColors.DisabledText,
+        loaderBackground = FieldDirectColors.LoaderBackground,
+        divider = FieldDirectColors.Divider,
+        statusSuccess = FieldDirectColors.StatusSuccess,
+        statusError = FieldDirectColors.StatusError,
+        statusWarning = FieldDirectColors.StatusWarning,
+        statusInfo = FieldDirectColors.StatusInfo,
+        statusOnline = FieldDirectColors.StatusOnline,
+        scrimLight = FieldDirectColors.Scrim,
     )
+
+    ChangeSystemBarsTheme(lightTheme = !darkTheme)
+
+    CompositionLocalProvider(LocalExtendedColors provides extendedColors) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            shapes = shapes,
+            content = content,
+        )
+    }
+}
+
+/**
+ * Access extended colors from composables.
+ */
+object FieldDirectThemeColors {
+    val colors: ExtendedColors
+        @Composable
+        get() = LocalExtendedColors.current
 }
 
 @Composable

@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="ok_text">OK</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="generic_error_message">Something went wrong. Please try again.</string>
+    <string name="no_internet_message">No internet connection available.</string>
     <string name="please_wait">Please Wait…</string>
 </resources>

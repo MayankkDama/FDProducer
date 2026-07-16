@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand Colors -->
+    <color name="primary">#0A384A</color>
+    <color name="primary_dark">#022D3A</color>
+    <color name="primary_light">#314A55</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <!-- Secondary Colors -->
+    <color name="secondary">#618021</color>
+    <color name="secondary_dark">#29522E</color>
+    <color name="secondary_light">#7A9C3A</color>
+    <color name="on_secondary">#FFFFFF</color>
+
+    <!-- Tertiary Colors -->
+    <color name="tertiary">#3887AB</color>
+    <color name="tertiary_dark">#213840</color>
+    <color name="on_tertiary">#FFFFFF</color>
+
+    <!-- Error Colors -->
+    <color name="error">#EF4623</color>
+    <color name="error_dark">#C73A1D</color>
+    <color name="on_error">#FFFFFF</color>
+
+    <!-- Background Colors -->
+    <color name="background">#FFFFFF</color>
+    <color name="on_background">#3F3F3F</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#546369</color>
+    <color name="surface_variant">#314A55</color>
+    <color name="on_surface_variant">#A6A6A6</color>
+
+    <!-- Disabled/Neutral -->
+    <color name="disabled">#EFEFEF</color>
+    <color name="disabled_text">#A6A6A6</color>
+    <color name="loader_background">#F3F3F3</color>
+    <color name="scrim">#4DFFFFFF</color>
+    <color name="scrim_dark">#80000000</color>
+
+    <!-- Outline/Divider -->
+    <color name="outline">#C0C0C0</color>
+    <color name="outline_variant">#4D4D4D</color>
+    <color name="divider">#C0C0C0</color>
+
+    <!-- Status Colors -->
+    <color name="status_success">#618021</color>
+    <color name="status_error">#EF4623</color>
+    <color name="status_warning">#EF4623</color>
+    <color name="status_info">#3887AB</color>
+    <color name="status_online">#213840</color>
+
+    <!-- Legacy Color Names (for reference) -->
+    <color name="bar_background">#314A55</color>
+    <color name="button_background">#0A384A</color>
+    <color name="frame_background">#0A384A</color>
+    <color name="indicator_color">#0A384A</color>
+    <color name="gray_grid_background">#314A55</color>
+    <color name="stopped_green">#29522E</color>
+    <color name="eta_blue">#3887AB</color>
+    <color name="eta_online">#213840</color>
+</resources>

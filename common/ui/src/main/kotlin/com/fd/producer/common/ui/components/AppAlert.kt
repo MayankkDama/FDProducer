@@ -14,6 +14,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -46,44 +47,47 @@ fun AppAlertPrimary(
 ) {
     BasicAlertDialog(
         onDismissRequest = {},
-        modifier = modifier
-            .background(
-                color = MaterialTheme.colorScheme.primaryContainer,
-                shape = RoundedCornerShape(dimensionResource(id = R.dimen.dimen_20_dp)),
-            ),
+        modifier = modifier.padding(all = dimensionResource(id = R.dimen.dimen_20_dp)),
         properties = DialogProperties(
             dismissOnBackPress = false,
             dismissOnClickOutside = false,
         ),
     ) {
-        Column(
-            modifier = Modifier
-                .padding(
-                    horizontal = dimensionResource(id = R.dimen.dimen_20_dp),
-                    vertical = dimensionResource(id = R.dimen.dimen_40_dp),
-                )
-                .background(
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    shape = RoundedCornerShape(dimensionResource(id = R.dimen.dimen_20_dp)),
-                )
-                .testTag(CommonUiScreenIds.ALERT_DIALOG_ID),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+        Surface(
+            shape = RoundedCornerShape(dimensionResource(id = R.dimen.dimen_24_dp)),
+            color = MaterialTheme.colorScheme.background,
+            border = BorderStroke(
+                width = dimensionResource(id = R.dimen.dimen_1_dp),
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.18f),
+            ),
+            tonalElevation = dimensionResource(id = R.dimen.dimen_2_dp),
+            shadowElevation = dimensionResource(id = R.dimen.dimen_10_dp),
         ) {
-            AppAlertTitle(title = title)
+            Column(
+                modifier = Modifier
+                    .padding(
+                        horizontal = dimensionResource(id = R.dimen.dimen_24_dp),
+                        vertical = dimensionResource(id = R.dimen.dimen_24_dp),
+                    )
+                    .testTag(CommonUiScreenIds.ALERT_DIALOG_ID),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                AppAlertTitle(title = title)
 
-            AppAlertMessage(message = message)
+                AppAlertMessage(message = message)
 
-            HeightSpacer(size = dimensionResource(id = R.dimen.dimen_40_dp))
+                HeightSpacer(size = dimensionResource(id = R.dimen.dimen_24_dp))
 
-            AppAlertPrimaryActionsRow(
-                confirmButtonText = confirmButtonText,
-                confirmButtonClick = confirmButtonClick,
-                dismissButtonText = dismissButtonText,
-                dismissButtonClick = dismissButtonClick,
-                confirmButtonColor = confirmButtonColor,
-                dismissButtonColor = dismissButtonColor,
-            )
+                AppAlertPrimaryActionsRow(
+                    confirmButtonText = confirmButtonText,
+                    confirmButtonClick = confirmButtonClick,
+                    dismissButtonText = dismissButtonText,
+                    dismissButtonClick = dismissButtonClick,
+                    confirmButtonColor = confirmButtonColor,
+                    dismissButtonColor = dismissButtonColor,
+                )
+            }
         }
     }
 }
@@ -110,7 +114,7 @@ private fun AppAlertMessage(message: String?) {
             modifier = Modifier.testTag(CommonUiScreenIds.ALERT_MESSAGE_ID),
             text = message,
             style = Typography.bodySmall.copy(
-                color = MaterialTheme.colorScheme.onSurface,
+                color = MaterialTheme.colorScheme.surfaceVariant,
                 fontSize = FAFont.sp_16,
                 textAlign = TextAlign.Center,
             ),
@@ -127,7 +131,10 @@ private fun AppAlertPrimaryActionsRow(
     confirmButtonColor: Color = MaterialTheme.colorScheme.primary,
     dismissButtonColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
 ) {
-    Row {
+    Row(
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         dismissButtonText?.let {
             dismissButtonClick?.let {
                 OutlinedButton(
@@ -140,6 +147,9 @@ private fun AppAlertPrimaryActionsRow(
                     border = BorderStroke(
                         width = dimensionResource(id = R.dimen.dimen_1_dp),
                         color = dismissButtonColor,
+                    ),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
                     ),
                     contentPadding = PaddingValues(
                         horizontal = dimensionResource(id = R.dimen.dimen_40_dp),

@@ -19,12 +19,13 @@ internal fun Project.configureKotlinAndroid(
         compileSdk = 37
 
         defaultConfig {
-            minSdk = 30
+            minSdk = 24
         }
 
         compileOptions {
             sourceCompatibility = JavaVersion.VERSION_17
             targetCompatibility = JavaVersion.VERSION_17
+            isCoreLibraryDesugaringEnabled = true
         }
     }
 
@@ -38,12 +39,13 @@ internal fun Project.configureKotlinAndroid(
         compileSdk = 37
 
         defaultConfig {
-            minSdk = 30
+            minSdk = 24
         }
 
         compileOptions {
             sourceCompatibility = JavaVersion.VERSION_17
             targetCompatibility = JavaVersion.VERSION_17
+            isCoreLibraryDesugaringEnabled = true
         }
     }
 
@@ -67,6 +69,10 @@ private fun Project.configureKotlinAndroidCommon(
     }
 
     dependencies {
+        add(
+            "coreLibraryDesugaring",
+            libs.findLibrary("android-desugar-jdk-libs").get(),
+        )
         // Kotlin
         add(
             "implementation",

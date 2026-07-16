@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="color_primary">#ECECEC</color>
-    <color name="color_primary_dark">#1976D2</color>
-    <color name="color_accent">#022D62</color>
-    <color name="splash_background">#1976D2</color>
+    <!-- Primary Brand Colors -->
+    <color name="color_primary">#0A384A</color>
+    <color name="color_primary_dark">#022D3A</color>
+    <color name="color_primary_light">#314A55</color>
+    <color name="color_accent">#618021</color>
+
+    <!-- Splash Screen -->
+    <color name="splash_background">#0A384A</color>
+
+    <!-- Error -->
+    <color name="color_error">#EF4623</color>
+
+    <!-- Legacy - kept for backward compatibility -->
+    <color name="color_on_primary">#FFFFFF</color>
 </resources>

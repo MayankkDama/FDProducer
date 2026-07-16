@@ -36,8 +36,12 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.core.splashscreen)
+
     implementation(project(":common:ui"))
     implementation(project(":common:utils"))
     implementation(project(":common:domain"))
     implementation(project(":home:ui"))
+    implementation(project(":onboarding:ui"))
+    implementation(project(":onboarding:data"))
 }

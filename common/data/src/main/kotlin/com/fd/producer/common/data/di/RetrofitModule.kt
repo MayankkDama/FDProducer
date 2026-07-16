@@ -10,6 +10,7 @@ import okhttp3.OkHttpClient
 import retrofit2.Converter
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import retrofit2.converter.scalars.ScalarsConverterFactory
 import javax.inject.Singleton
 
 /**
@@ -41,6 +42,7 @@ internal object RetrofitModule {
         okHttpClient: OkHttpClient,
         jsonConverterFactory: Converter.Factory,
     ): Retrofit = Retrofit.Builder()
+        .addConverterFactory(ScalarsConverterFactory.create())
         .addConverterFactory(jsonConverterFactory)
         .baseUrl(BASE_URL)
         .client(okHttpClient)
@@ -53,6 +55,7 @@ internal object RetrofitModule {
         okHttpClient: OkHttpClient,
         jsonConverterFactory: Converter.Factory,
     ): Retrofit = Retrofit.Builder()
+        .addConverterFactory(ScalarsConverterFactory.create())
         .addConverterFactory(jsonConverterFactory)
         .baseUrl(AUTH_BASE_URL)
         .client(okHttpClient)

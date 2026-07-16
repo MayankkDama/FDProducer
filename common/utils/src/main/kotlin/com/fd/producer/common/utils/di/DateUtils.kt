@@ -5,17 +5,13 @@ import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+
 /**
  * Minimal generic date helpers for the base template.
  *
  * Keep this intentionally small. Feature modules can add richer, domain-specific date formatting
  * where needed instead of growing a shared catch-all utility file.
  */
-
-private val supportedInputFormatters = listOf(
-    DateTimeFormatter.ISO_OFFSET_DATE_TIME,
-    DateTimeFormatter.ISO_LOCAL_DATE_TIME,
-)
 
 /**
  * Parses a supported ISO date-time string into epoch milliseconds.
@@ -31,21 +27,16 @@ fun parseIsoDateTimeToEpochMillis(input: String): Long? {
         return null
     }
 
-    return supportedInputFormatters.firstNotNullOfOrNull { formatter ->
-        runCatching {
-            when (formatter) {
-                DateTimeFormatter.ISO_OFFSET_DATE_TIME -> {
-                    OffsetDateTime.parse(normalized, formatter).toInstant().toEpochMilli()
-                }
-
-                else -> {
-                    LocalDateTime.parse(normalized, formatter)
-                        .toInstant(ZoneOffset.UTC)
-                        .toEpochMilli()
-                }
-            }
+    return runCatching {
+        OffsetDateTime.parse(normalized, DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+            .toInstant()
+            .toEpochMilli()
+    }.getOrNull()
+        ?: runCatching {
+            LocalDateTime.parse(normalized, DateTimeFormatter.ISO_LOCAL_DATE_TIME)
+                .toInstant(ZoneOffset.UTC)
+                .toEpochMilli()
         }.getOrNull()
-    }
 }
 
 /**
